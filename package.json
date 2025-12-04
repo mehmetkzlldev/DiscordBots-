@@ -1,0 +1,57 @@
+{
+  "name": "kizilotesi-bot",
+  "version": "0.1.1",
+  "description": "Kizilotesi public Discord bot skeleton (v14)",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development node src/index.js",
+    "start": "cross-env NODE_ENV=production node src/index.js",
+    "lint": "eslint .",
+    "format": "prettier -w .",
+    "backup": "node src/services/backup.js",
+    "pm2:dev": "pm2 start ecosystem.config.js --env development",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "guard:simulate": "node scripts/guard-simulate.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "voice:report": "node -e \"const v=require('@discordjs/voice'); console.log(v.generateDependencyReport? v.generateDependencyReport() : 'no report');\""
+  },
+  "dependencies": {
+    "@discordjs/opus": "^0.10.0",
+    "@discordjs/voice": "^0.16.0",
+    "axios": "^1.7.7",
+    "canvas": "^3.2.0",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "discord.js": "^14.14.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "express-rate-limit": "^7.2.0",
+    "express-session": "^1.18.0",
+    "ffmpeg-static": "^5.2.0",
+    "groq": "^4.12.0",
+    "helmet": "^7.1.0",
+    "joi": "^17.13.3",
+    "libsodium-wrappers": "^0.7.15",
+    "mongodb": "^7.0.0",
+    "mongoose": "^8.2.2",
+    "node-schedule": "^2.1.1",
+    "prism-media": "^1.3.5",
+    "tweetnacl": "^1.0.3",
+    "winston": "^3.14.2",
+    "yt-dlp-wrap": "^2.3.12",
+    "zip-a-folder": "^3.1.6"
+  },
+  "optionalDependencies": {
+    "@napi-rs/canvas": "^0.1.81"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "node-windows": "^1.0.0-beta.8",
+    "pm2": "^5.4.3",
+    "prettier": "^2.8.8"
+  }
+}
